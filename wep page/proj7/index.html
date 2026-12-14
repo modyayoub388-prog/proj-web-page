@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Faculty of Computers and Information landing page, responsive from 360px to 1440px.">
+  <title>FCI &middot; SCU | Responsive Landing Page</title>
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#top">FCI<span class="logo-extra"> &middot; SCU</span></a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+    <label for="nav-toggle" class="nav-button" aria-hidden="true">&#9776;</label>
+
+    <nav aria-label="Main" class="main-nav">
+      <ul class="nav-list">
+        <li><a href="#programmes">Programmes</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <picture class="hero-media">
+        <source media="(min-width: 768px)" srcset="images/hero-wide.svg">
+        <img src="images/hero-narrow.svg" alt="" width="640" height="360">
+      </picture>
+      <div class="hero-content">
+        <h1>Build the future with computing</h1>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#programmes">Apply now</a>
+          <a class="btn btn-secondary" href="#programmes">Explore</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="programmes" class="section">
+      <h2>Our programmes</h2>
+      <div class="card-gallery">
+        <article class="card">
+          <h3>Computer Science</h3>
+          <p>Algorithms, AI, systems</p>
+        </article>
+        <article class="card">
+          <h3>Information Systems</h3>
+          <p>ERP, analytics, business</p>
+        </article>
+        <article class="card">
+          <h3>Software Engineering</h3>
+          <p>Quality, process, cloud</p>
+        </article>
+        <article class="card">
+          <h3>Data Science</h3>
+          <p>Statistics, ML, big data</p>
+        </article>
+        <article class="card">
+          <h3>Artificial Intelligence</h3>
+          <p>Learning, vision, language</p>
+        </article>
+        <article class="card">
+          <h3>Cyber Security</h3>
+          <p>Networks, crypto, defence</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="research" class="section">
+      <h2>Research highlights</h2>
+      <p>Our labs work on language technology, medical imaging and smart-city data platforms.</p>
+    </section>
+
+    <section id="news" class="section news-events">
+      <h2 class="visually-hidden">News and events</h2>
+      <div class="news-events-grid">
+        <article class="area-news">
+          <h3>Latest news</h3>
+          <ul>
+            <li>Students win the national programming contest</li>
+            <li>New AI lab opens in the main building</li>
+            <li>Industry partnership announced for internships</li>
+          </ul>
+        </article>
+        <aside class="area-events">
+          <h3>Upcoming events</h3>
+          <ul>
+            <li>Open day: 14 March</li>
+            <li>Web development workshop: 21 March</li>
+            <li>Graduation projects expo: 5 June</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="footer-grid">
+      <section>
+        <h2>Programmes</h2>
+        <ul>
+          <li><a href="#programmes">Computer Science</a></li>
+          <li><a href="#programmes">Information Systems</a></li>
+          <li><a href="#programmes">Software Engineering</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Students</h2>
+        <ul>
+          <li><a href="#top">Timetables</a></li>
+          <li><a href="#top">Registration</a></li>
+          <li><a href="#top">Library</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:info@example.edu.eg">info@example.edu.eg</a></li>
+          <li><a href="tel:+20641234567">+20 64 123 4567</a></li>
+          <li>Ismailia, Egypt</li>
+        </ul>
+      </section>
+    </div>
+    <p class="copyright">&copy; 2026 FCI &middot; SCU</p>
+  </footer>
+</body>
+</html>

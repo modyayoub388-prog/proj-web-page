@@ -1,0 +1,5 @@
+/* Stretch: print stylesheet - hides nav and shows link URLs */
+.site-header, .nav-button, .hero-media { display: none; }
+body { background: #fff; color: #000; }
+.hero-content { color: #000; animation: none; }
+a[href^="http"]::after, a[href^="mailto"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }

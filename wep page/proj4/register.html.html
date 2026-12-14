@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Term Registration</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; color: #1a1f2e; }
+  h1 { font-size: 1.6rem; }
+  fieldset { margin: 0 0 16px; padding: 12px 16px; border: 1px solid #b8bec9; border-radius: 6px; }
+  legend { padding: 0 6px; font-weight: bold; }
+  .row { margin: 10px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .row > label { width: 130px; }
+  input[type=text], input[type=email], input[type=tel], input[type=date], input[type=number], select { padding: 6px; border: 1px solid #8a93a3; border-radius: 4px; min-width: 220px; }
+  .check { display: block; margin: 6px 0; }
+  input:invalid:not(:placeholder-shown) { border-color: #c0392b; background: #fdf0ee; }
+  input:focus, select:focus, button:focus { outline: 3px solid #f2a900; outline-offset: 1px; }
+  .hint { font-size: .8rem; color: #555; }
+  button { padding: 8px 18px; border-radius: 4px; border: 1px solid #3b5278; font-size: 1rem; cursor: pointer; }
+  button[type=submit] { background: #3b5278; color: #fff; }
+  button[type=reset] { background: #fff; color: #3b5278; }
+  table { border-collapse: collapse; width: 100%; margin-top: 32px; font-size: .9rem; }
+  caption { text-align: left; font-weight: bold; margin-bottom: 6px; }
+  th, td { border: 1px solid #b8bec9; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #eef1f6; }
+  code { font-size: .85rem; }
+</style>
+</head>
+<body>
+
+<h1>Term Registration</h1>
+
+<form action="register.php" method="post">
+
+  <fieldset>
+    <legend>Personal details</legend>
+    <div class="row">
+      <label for="student-id">Student ID</label>
+      <input type="text" id="student-id" name="student_id" required
+             pattern="[0-9]{10}" inputmode="numeric" placeholder="2023123456"
+             title="Student ID must be exactly 10 digits">
+    </div>
+    <div class="row">
+      <label for="full-name">Full name</label>
+      <input type="text" id="full-name" name="full_name" required minlength="3" maxlength="60"
+             pattern="[A-Za-z\u0600-\u06FF\s.'\-]{3,60}" placeholder="Mohamed Ahmed Mohamed"
+             title="Letters and spaces only, 3 to 60 characters">
+    </div>
+    <div class="row">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required placeholder="name@university.edu"
+             title="Enter a valid email address">
+    </div>
+    <div class="row">
+      <label for="mobile">Mobile</label>
+      <input type="tel" id="mobile" name="mobile" required
+             pattern="01[0125][0-9]{8}" placeholder="01112345678"
+             title="Egyptian mobile: 11 digits starting with 010, 011, 012 or 015">
+    </div>
+    <div class="row">
+      <label for="dob">Date of birth</label>
+      <input type="date" id="dob" name="dob" required min="1980-01-01" max="2008-12-31"
+             title="Date of birth between 1980 and 2008">
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Academic details</legend>
+    <div class="row">
+      <label for="program">Program</label>
+      <select id="program" name="program" required>
+        <option value="">Choose a program</option>
+        <optgroup label="Computer Science">
+          <option value="cs-general">General Computer Science</option>
+          <option value="cs-ai">Artificial Intelligence</option>
+        </optgroup>
+        <optgroup label="Information Systems">
+          <option value="is-general">General Information Systems</option>
+          <option value="is-data">Data Management</option>
+        </optgroup>
+        <optgroup label="Engineering">
+          <option value="eng-comm">Communications</option>
+          <option value="eng-ctrl">Control Systems</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="row">
+      <label for="level">Level</label>
+      <input type="number" id="level" name="level" required min="1" max="4" step="1" value="1"
+             title="Academic level from 1 to 4">
+    </div>
+    <div class="row">
+      <label for="gpa">GPA</label>
+      <input type="number" id="gpa" name="gpa" min="0" max="4" step="0.01" placeholder="3.25"
+             title="GPA between 0.00 and 4.00 (leave empty if new student)">
+    </div>
+    <div class="row">
+      <label for="advisor">Advisor</label>
+      <input type="text" id="advisor" name="advisor" list="advisors" required
+             placeholder="Start typing a name" title="Pick or type your academic advisor">
+      <datalist id="advisors">
+        <option value="Dr. Ahmed Mansour">
+        <option value="Dr. Heba Farouk">
+        <option value="Dr. Karim Nabil">
+        <option value="Dr. Mona Saleh">
+      </datalist>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Courses (max 6)</legend>
+    <label class="check"><input type="checkbox" name="courses[]" value="CS301" data-credits="3"> CS301 Webpages Programming</label>
+    <label class="check"><input type="checkbox" name="courses[]" value="CS302" data-credits="3"> CS302 Artificial Intelligence</label>
+    <label class="check"><input type="checkbox" name="courses[]" value="CS303" data-credits="3"> CS303 Computer Networks</label>
+    <label class="check"><input type="checkbox" name="courses[]" value="CS304" data-credits="3"> CS304 Databases</label>
+    <label class="check"><input type="checkbox" name="courses[]" value="CS305" data-credits="3"> CS305 Operating Systems</label>
+    <label class="check"><input type="checkbox" name="courses[]" value="CS306" data-credits="2"> CS306 Software Engineering</label>
+    <label class="check"><input type="checkbox" name="courses[]" value="CS307" data-credits="2"> CS307 Human-Computer Interaction</label>
+    <label class="check"><input type="checkbox" name="courses[]" value="MA201" data-credits="3"> MA201 Discrete Mathematics</label>
+    <p class="hint" id="course-msg">Choose at least 1 and at most 6 courses.</p>
+    <p>Selected credit hours: <output id="credits">0</output></p>
+  </fieldset>
+
+  <div class="row">
+    <button type="reset">Reset</button>
+    <button type="submit">Register</button>
+  </div>
+</form>
+
+<table>
+  <caption>Field summary</caption>
+  <thead><tr><th>Field (name)</th><th>Type</th><th>Validation rule</th></tr></thead>
+  <tbody>
+    <tr><td>Student ID (<code>student_id</code>)</td><td>text</td><td>required, pattern <code>[0-9]{10}</code></td></tr>
+    <tr><td>Full name (<code>full_name</code>)</td><td>text</td><td>required, 3 to 60 characters, letters and spaces only</td></tr>
+    <tr><td>Email (<code>email</code>)</td><td>email</td><td>required, valid email format</td></tr>
+    <tr><td>Mobile (<code>mobile</code>)</td><td>tel</td><td>required, pattern <code>01[0125][0-9]{8}</code></td></tr>
+    <tr><td>Date of birth (<code>dob</code>)</td><td>date</td><td>required, min 1980-01-01, max 2008-12-31</td></tr>
+    <tr><td>Program (<code>program</code>)</td><td>select with optgroup</td><td>required, a program must be chosen</td></tr>
+    <tr><td>Level (<code>level</code>)</td><td>number</td><td>required, min 1, max 4, step 1</td></tr>
+    <tr><td>GPA (<code>gpa</code>)</td><td>number</td><td>optional, min 0, max 4, step 0.01</td></tr>
+    <tr><td>Advisor (<code>advisor</code>)</td><td>text with datalist</td><td>required, suggestions from datalist</td></tr>
+    <tr><td>Courses (<code>courses[]</code>)</td><td>checkbox</td><td>at least 1 and at most 6 selected (checked by script)</td></tr>
+  </tbody>
+</table>
+
+<script>
+  // Preview of credit hours and the 6-course limit (stretch goal)
+  var boxes = document.querySelectorAll('input[name="courses[]"]');
+  var out = document.getElementById('credits');
+  function update() {
+    var n = 0, total = 0;
+    boxes.forEach(function (b) { if (b.checked) { n++; total += Number(b.dataset.credits); } });
+    out.value = total;
+    var msg = n === 0 ? 'Select at least 1 course.' : (n > 6 ? 'Select no more than 6 courses.' : '');
+    boxes[0].setCustomValidity(msg);
+  }
+  boxes.forEach(function (b) { b.addEventListener('change', update); });
+  document.querySelector('form').addEventListener('reset', function () { setTimeout(update, 0); });
+  update();
+</script>
+</body>
+</html>

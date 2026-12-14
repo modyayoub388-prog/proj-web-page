@@ -1,0 +1,63 @@
+/* Layout: page skeleton with CSS Grid */
+:root {
+  --navy: #161d2f;
+  --slate: #3b5278;
+  --teal: #0f766e;
+  --orange: #c2410c;
+  --bg: #f4f6fa;
+  --white: #ffffff;
+  --text: #1a1f2e;
+  --gap: 1.5rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+img { max-width: 100%; height: auto; }
+
+.section,
+.hero,
+.footer-grid,
+.copyright {
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+}
+.section { padding-block: 2.5rem; }
+
+/* Cards gallery: repeat(auto-fit, minmax()) */
+.card-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--gap);
+}
+
+/* News + events with grid-template-areas */
+.news-events-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-areas: "news events";
+  gap: var(--gap);
+}
+.area-news   { grid-area: news; }
+.area-events { grid-area: events; }
+
+/* Footer: three columns */
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  padding-block: 2.5rem 1rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
